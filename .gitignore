@@ -1,0 +1,72 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+*.log
+
+# Тесты и покрытие
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+pytest_cache/
+.pytest_cache/
+
+# --- Виртуальное окружение ---
+venv/
+.env/
+.venv/
+
+# --- IDE (PyCharm / VSCode и др.) ---
+.idea/
+*.iml
+.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# --- Alembic ---
+alembic/versions/__pycache__/
+# Если автогенерируешь миграции и не хочешь коммитить черновики, можно добавить:
+# alembic/versions/*.py
+
+# --- Логи и tmp ---
+logs/
+*.log
+tmp/
+temp/
+*.sqlite3
+*.db
+
+# --- Секреты и конфиги ---
+.env
+.env.*
+*.env
+*.yaml.local
+config.local.*
+secrets.*
+*.pem
+*.key
+
+# --- Docker ---
+docker-data/
+.docker/
+docker-compose.override.yml
+
+# --- Frontend (если есть SPA) ---
+node_modules/
+dist/
+build/
+*.bundle.js.map
+
+# --- Разное ---
+*.DS_Store
+Thumbs.db
