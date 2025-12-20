@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field
 from datetime import datetime
 from typing import Optional
-from .category import CategoryResponse
+from .category import P
 
 
 class ProductBase(BaseModel):
@@ -27,7 +27,7 @@ class ProductResponse(ProductBase):
     created_at: datetime
     category_id: int
     image_url: Optional[str]
-    category: CategoryResponse = Field(..., description="Product category details")
+    category: P = Field(..., description="Product category details")
 
     class Config:
         form_attributes = True

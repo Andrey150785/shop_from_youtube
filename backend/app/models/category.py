@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, ForeignKey
 from sqlalchemy.orm import relationship
-from ..databaes import Base
+from ..database import Base
 
 
 class Category(Base):

@@ -10,7 +10,7 @@ class CategoryCreate(CategoryBase):
     pass
 
 
-class CategoryResponse(CategoryBase):
+class P(CategoryBase):
     id: int = Field(..., description="Unique category identifier")
 
     class Config:
