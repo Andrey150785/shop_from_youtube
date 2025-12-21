@@ -4,6 +4,8 @@ from fastapi.staticfiles import StaticFiles
 from .config import settings
 from .database import init_db
 from .routers import products, categories, cart
+from pathlib import Path
+
 
 app = FastAPI(
     title=settings.app_name,
@@ -25,7 +27,14 @@ app.include_router(products.router)
 app.include_router(categories.router)
 app.include_router(cart.router)
 
-# app.mount("/static", StaticFiles(directory=settings.static_dir), name="static")
+
+
+# Создать директорию static, если её нет
+static_path = Path(settings.static_dir)
+static_path.mkdir(parents=True, exist_ok=True)
+
+app.mount("/static", StaticFiles(directory=settings.static_dir), name="static")
+app.mount("/static", StaticFiles(directory=settings.static_dir), name="static")
 
 
 @app.on_event("startup")

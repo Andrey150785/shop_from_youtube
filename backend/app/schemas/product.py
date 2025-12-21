@@ -30,7 +30,7 @@ class ProductResponse(BaseModel):
     category: P = Field(..., description="Product category details")
 
     class Config:
-        form_attributes = True
+        from_attributes = True
 
 
 class ProductUpdate(BaseModel):
