@@ -5,6 +5,7 @@ from ..repositories.category_repository import CategoryRepository
 from ..schemas.product import ProductCreate, ProductResponse, ProductListResponse
 from fastapi import HTTPException, status
 
+
 class ProductService:
     def __init__(self, db: Session):
         self.product_repository = ProductRepository(db)
@@ -24,7 +25,8 @@ class ProductService:
     def get_product_by_category(self, category_id: int) -> ProductListResponse:
         category = self.category_repository.get_by_id(category_id)
         if not category:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Category with id {category_id} not found")
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
+                                detail=f"Category with id {category_id} not found")
 
         products = self.product_repository.get_by_category(category_id)
         products_response = [ProductResponse.model_validate(product) for product in products]
@@ -33,6 +35,7 @@ class ProductService:
     def create_product(self, product_data: ProductCreate) -> ProductResponse:
         category = self.category_repository.get_by_id(product_data.category_id)
         if not category:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Category with id {product_data.category_id} not found")
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
+                                detail=f"Category with id {product_data.category_id} not found")
         product = self.product_repository.create(product_data)
         return ProductResponse.model_validate(product)

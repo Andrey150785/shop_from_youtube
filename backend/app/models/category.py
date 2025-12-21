@@ -10,7 +10,7 @@ class Category(Base):
     name = Column(String(255), unique=True, index=True)
     slug = Column(String(255), unique=True, nullable=False, index=True)
 
-    products = relationship("Product", back_populates="category"))
+    products = relationship("Product", back_populates="category")
 
     def __str__(self):
         return self.name

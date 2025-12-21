@@ -19,10 +19,10 @@ class ProductCreate(ProductBase):
     pass
 
 
-class ProductResponse(ProductBase):
+class ProductResponse(BaseModel):
     id: int = Field(..., description="Unique product identifier")
     name: str
-    description = Optional[str]
+    description: Optional[str]
     price: float
     created_at: datetime
     category_id: int
@@ -31,6 +31,7 @@ class ProductResponse(ProductBase):
 
     class Config:
         form_attributes = True
+
 
 class ProductUpdate(BaseModel):
     products: list[ProductResponse]
